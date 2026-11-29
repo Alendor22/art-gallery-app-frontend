@@ -31,7 +31,14 @@ export default function ArtistForm({ onSubmit }: ArtistFormProps) {
       </label>
       <label>
         Age
-        <input value={age} onChange={(e) => setAge(e.target.value)} type="number" min={1} required />
+        <select value={age} onChange={(e) => setAge(e.target.value)} required>
+          <option value="" disabled>Select age</option>
+          {Array.from({ length: 120 }, (_, index) => index + 1).map((value) => (
+            <option key={value} value={value}>
+              {value}
+            </option>
+          ))}
+        </select>
       </label>
       <label>
         Gender
