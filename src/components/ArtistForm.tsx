@@ -35,7 +35,14 @@ export default function ArtistForm({ onSubmit }: ArtistFormProps) {
       </label>
       <label>
         Gender
-        <input value={gender} onChange={(e) => setGender(e.target.value)} required />
+        <select value={gender} onChange={(e) => setGender(e.target.value)} required>
+          <option value="" disabled>Select gender</option>
+          <option value="Woman">Woman</option>
+          <option value="Man">Man</option>
+          <option value="Non-binary">Non-binary</option>
+          <option value="Another gender">Another gender</option>
+          <option value="Prefer not to say">Prefer not to say</option>
+        </select>
       </label>
       <button type="submit">Create Artist</button>
     </form>
