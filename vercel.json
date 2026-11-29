@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/backend-api/:path*",
+      "destination": "https://art-gallery-app-seven-dusky.vercel.app/api/:path*"
+    }
+  ]
+}
