@@ -33,25 +33,28 @@ export default function App() {
     void loadData();
   }, [loadData]);
 
-  const submitArtist = async (payload: ArtistPayload) => {
-    await createArtist(payload);
-    await loadData();
+  const runMutation = async (mutation: () => Promise<unknown>) => {
+    try {
+      setError(null);
+      await mutation();
+      await loadData();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to save changes.');
+      throw err;
+    }
   };
 
-  const submitPainting = async (payload: PaintingPayload) => {
-    await createPainting(payload);
-    await loadData();
-  };
+  const submitArtist = (payload: ArtistPayload) =>
+    runMutation(() => createArtist(payload));
 
-  const removeArtist = async (id: number) => {
-    await deleteArtist(id);
-    await loadData();
-  };
+  const submitPainting = (payload: PaintingPayload) =>
+    runMutation(() => createPainting(payload));
 
-  const removePainting = async (id: number) => {
-    await deletePainting(id);
-    await loadData();
-  };
+  const removeArtist = (id: number) =>
+    runMutation(() => deleteArtist(id));
+
+  const removePainting = (id: number) =>
+    runMutation(() => deletePainting(id));
 
   return (
     <main className="container">
