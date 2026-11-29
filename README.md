@@ -1,20 +1,26 @@
-# JavaScript-Portfolio-Poject-Art-Gallery_app
+# Art Gallery App Frontend
 
 ## Overview
 
-The Art-Gallery-App is a single-page application for creating and managing paintings and artists. Users can add new paintings with images from a Google Custom Search Engine, create artists, and delete records as needed. All data operations are handled by a backend API.
+The Art Gallery frontend is a React + TypeScript + Vite single-page application for creating and managing artists and paintings. Data is persisted through the Rails API backed by Neon PostgreSQL.
 
-## Requirements
+## Development
 
-- Any modern web browser
-- Optional: a local web server such as `npx http-server`
+```bash
+npm install
+npm run dev
+```
 
-## Local Development
+The API base URL is configured with `VITE_API_BASE_URL`. For local development it defaults to `http://localhost:3000/api`.
 
-1. Clone this repository.
-2. From the project root run `npx http-server` and open the provided URL in your browser. You can alternatively open `index.html` directly without a server.
+## Production API
 
-## Backend API
+The Vercel production environment sets `VITE_API_BASE_URL` to the production Rails API base. API modules append the versioned resource paths such as `/v1/artists` and `/v1/paintings`.
 
-This frontend expects a backend available at `https://artster-api.herokuapp.com/api` that exposes CRUD endpoints for artists and paintings.
+## Build
 
+```bash
+npm run build
+```
+
+The build performs TypeScript validation before Vite creates the production bundle.
